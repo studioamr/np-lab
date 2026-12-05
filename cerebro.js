@@ -5,10 +5,10 @@
   'use strict';
   function rng(s) { return () => (s = (s * 16807) % 2147483647) / 2147483647; }
   window.Cerebro = function (el, o) {
-    o = Object.assign({ n: 1600, mini: false, giro: 0.0025 }, o || {});
+    o = Object.assign({ n: 1600, mini: false, giro: 0.0025, z: 3.35 }, o || {});
     const W = () => el.clientWidth, H = () => el.clientHeight;
     const R = new THREE.WebGLRenderer({ antialias: true, alpha: true }); R.setPixelRatio(Math.min(2, devicePixelRatio)); R.setSize(W(), H()); el.appendChild(R.domElement);
-    const S = new THREE.Scene(), C = new THREE.PerspectiveCamera(o.mini ? 38 : 42, W() / H(), 0.1, 100); C.position.set(0, 0.25, o.mini ? 4.2 : 3.35);
+    const S = new THREE.Scene(), C = new THREE.PerspectiveCamera(o.mini ? 38 : 42, W() / H(), 0.1, 100); C.position.set(0, 0.25, o.mini ? 4.2 : o.z);
     const G = new THREE.Group(); S.add(G); G.rotation.x = 0.18;
     const r = rng(11), P = [];
     // hemisferios

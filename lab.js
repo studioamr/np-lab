@@ -148,7 +148,7 @@ function calor() {
 async function backtest() { try { const B = await (await fetch(api('/api/backtest'))).json(); if (!B.res) return setTimeout(backtest, 5000); BT = B; $('btT').textContent = `${B.dias} días · ${B.velas.toLocaleString('es-MX')} velas · spread $${B.spread}`;
   $('btB').innerHTML = B.res.map((r, i) => `<tr><td style="font-family:Inter;white-space:normal">${r.regla}</td><td>${r.k}×</td><td>${r.trades}</td><td class="${r.wr >= .5 ? 'u' : 'd'}">${pc(r.wr)}</td><td><canvas data-i="${i}" height="26" style="width:100px"></canvas></td></tr>`).join('');
   document.querySelectorAll('#btB canvas').forEach(c => { const r = B.res[+c.dataset.i], [x, w, h] = ctx(c), v = r.curva, lo = Math.min(...v), hi = Math.max(...v); x.beginPath(); v.forEach((y, i) => { const X = i / (v.length - 1 || 1) * w, Y = h - 2 - (h - 4) * (y - lo) / ((hi - lo) || 1); i ? x.lineTo(X, Y) : x.moveTo(X, Y); }); x.strokeStyle = v[v.length - 1] >= 0 ? '#22d3ee' : '#ff5d7a'; x.lineWidth = 1.3; x.stroke(); });
-  if (vista === 'tres') reglas3d(); } catch (e) { setTimeout(backtest, 5000); } }
+  } catch (e) { setTimeout(backtest, 5000); } }
 
 /* ---------- 3D ---------- */
 function tip(e, html) { const t = $('tip'); if (!e) { t.style.display = 'none'; return; } t.innerHTML = html; t.style.display = 'block'; t.style.left = (e.clientX + 14) + 'px'; t.style.top = (e.clientY + 14) + 'px'; }
@@ -184,7 +184,18 @@ function reglas3d() {
     m.position.set((i - (reglas.length - 1) / 2) * 1.05, -1.5 + hgt / 2, (j - .5) * 1.3); m.userData.tip = `${r.regla}<br>${r.k}× ATR · ${r.trades} trades<br>win rate ${pc(r.wr)}`; G.add(m); hover.push(m); });
   const h50 = (.5 - .3) / .25 * 2.6, pl = new THREE.Mesh(new THREE.PlaneGeometry(6, 3), new THREE.MeshBasicMaterial({ color: 0xffc861, transparent: true, opacity: .12, side: THREE.DoubleSide })); pl.rotation.x = -Math.PI / 2; pl.position.y = -1.5 + h50; G.add(pl);
 }
-let brainBig = null;
+let brainBig = null, mPrev = null;
+function madre() {
+  const E = S.port; if (!E) { $('mVal').textContent = '—'; $('mSub').textContent = 'El portafolio arranca cuando la demo tenga $1,000'; $('mEstado').textContent = 'esperando'; return; }
+  const A = E.actual, val = E.caja + (A ? A.saldo : 0), P = (S.mt?.pos || []).filter(p => /^BTC/.test(p.sym)), flot = P.reduce((a, p) => a + p.pnl, 0), vivo = val + flot;
+  const H = E.historial || [], q = H.filter(b => b.resultado === 'quemada').length, c = H.filter(b => b.resultado === 'cobrada').length, pct = Math.min(1, vivo / E.meta);
+  const el = $('mVal'); el.textContent = fm(vivo); if (mPrev != null && Math.abs(vivo - mPrev) >= .5) { el.classList.remove('sube'); void el.offsetWidth; el.classList.add('sube'); brainBig && brainBig.rafaga(vivo > mPrev ? 0x22d3ee : 0xff5d7a); } mPrev = vivo;
+  $('mSub').innerHTML = `${vivo >= E.inicial ? '+' : ''}${fm(vivo - E.inicial)} desde ${fm(E.inicial, 0)}${P.length ? ` · <span class="${flot >= 0 ? 'u' : 'd'}">${flot >= 0 ? '+' : ''}${fm(flot)} en juego</span>` : ''}`;
+  $('mEstado').textContent = E.estado === 'activo' ? (P.length ? 'BALA EN JUEGO' : 'BUSCANDO ENTRADA') : E.estado.toUpperCase();
+  $('mBar').style.width = (pct * 100).toFixed(1) + '%'; $('mMeta').textContent = (pct * 100).toFixed(1) + '% de ' + fm(E.meta, 0);
+  $('mStats').innerHTML = `<div><span>En caja</span><b>${fm(E.caja)}</b></div><div><span>Bala en juego</span><b>${A ? '#' + A.n + ' · ' + fm(A.saldo) : '—'}</b></div><div><span>Flips de la bala</span><b>${A ? A.dobles + ' / ' + E.flipCobro : '—'}</b></div><div><span>Quemadas</span><b class="d">${q}</b></div><div><span>Cobradas</span><b class="gold">${c}</b></div>`;
+  let b = ''; for (let i = 1; i <= Math.max(Math.floor(E.inicial / E.bala), E.n); i++) { const h = H.find(x => x.n === i), cls = h ? (h.resultado === 'cobrada' ? 'c' : 'q') : A && A.n === i ? 'a' : ''; b += `<i class="${cls}">${i}</i>`; } $('mBalas').innerHTML = b;
+}
 function heroStats() { const h = S.m.hist, F = S.flips, mult = F.length ? Math.max(...F.map(f => f.bal1)) / Math.min(...F.map(f => f.bal0).filter(v => v > 0)) : 0;
   $('heroStats').innerHTML = `<div><span>Flips registrados</span><b>${h.n}</b></div><div><span>Mejor racha</span><b class="u">${h.mejor}</b></div><div><span>Máximo multiplicado</span><b class="gold">×${mult.toFixed(1)}</b></div><div><span>Win rate histórico</span><b>${pc(h.wr)}</b></div>`; }
 
@@ -194,16 +205,16 @@ function pintar() {
   if (!WEB) { $('dot').className = 'dot ' + (mt.alive ? 'on' : 'bad'); $('conn').textContent = mt.alive ? 'en vivo · MT5 por DEPTH' : (mt.err || 'MT5 sin conexión'); } $('acct').textContent = mt.login ? `Exness ${mt.kind === 'real' ? 'REAL' : 'demo'} #${mt.login}` : '—';
   if (vista === 'mesa') { portafolio(); kpis(); posicion(); senal(); precio(); escalera(); }
   if (vista === 'analisis') { metricas(); flipsTabla(); calor(); }
-  if (vista === 'tres') heroStats();
+  if (vista === 'tres') madre();
   // el cerebro reacciona al flujo
   const s = S.sig; if (s && s.t !== lastSig) { lastSig = s.t; const f = Math.min(6, Math.abs(s.d3) / 6 + Math.abs(s.score)); const col = s.score >= 0 ? 0x22d3ee : 0xff5d7a; mini && mini.pulso(col, f); brainBig && brainBig.pulso(col, f * 3); }
   const open = !!S.abierto; if (open !== lastOpen) { if (lastOpen != null) { mini && mini.rafaga(open ? 0xffc861 : 0x22d3ee); brainBig && brainBig.rafaga(open ? 0xffc861 : 0x22d3ee); if (vista === 'journal') journal(); } lastOpen = open; }
-  if (S.flips.length !== lastFlips) { lastFlips = S.flips.length; if (vista === 'analisis') { reloj(); equidad(); } if (vista === 'tres') flips3d(); }
+  if (S.flips.length !== lastFlips) { lastFlips = S.flips.length; if (vista === 'analisis') { reloj(); equidad(); } }
 }
 function cambiar(v) { vista = v; document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.v === v)); document.querySelectorAll('.view').forEach(x => x.classList.toggle('on', x.id === 'v-' + v));
   try { localStorage.setItem('lab.vista', v); } catch (e) {}
   if (v === 'journal') journal(); if (v === 'analisis') { equidad(); montecarlo(); if (S) { reloj(); } backtest(); }
-  if (v === 'tres') { if (!brainBig) brainBig = Cerebro($('brainBig'), { n: 1800 }); if (S) flips3d(); reglas3d(); }
+  if (v === 'tres') { if (!brainBig) brainBig = Cerebro($('brainBig'), { n: 2200, giro: .0018, z: 5.6 }); }
   pintar(); }
 document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => cambiar(b.dataset.v));
 document.querySelectorAll('#eqTabs button').forEach(b => b.onclick = () => { document.querySelectorAll('#eqTabs button').forEach(x => x.classList.toggle('on', x === b)); rango = b.dataset.r; equidad(); });

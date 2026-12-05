@@ -56,6 +56,22 @@ table{width:100%;border-collapse:collapse;font-size:12.5px}th{color:var(--mut);f
 .scroll{max-height:360px;overflow:auto}.note{color:var(--mut2);font-size:11.5px;margin-top:8px}
 .seg{display:flex;gap:6px}.seg button{background:var(--s1);border:1px solid var(--ln);color:var(--mut);border-radius:8px;padding:4px 10px;font:500 11.5px Inter;cursor:pointer}.seg button.on{color:#fff;border-color:rgba(90,176,255,.6);background:rgba(90,176,255,.15)}
 input[type=range]{width:160px;accent-color:#5ab0ff}
+/* PORTAFOLIO MADRE */
+.madre{position:relative;height:calc(100vh - 100px);min-height:620px;border-radius:22px;overflow:hidden;border:1px solid rgba(90,176,255,.22);background:radial-gradient(800px 500px at 50% 45%,rgba(61,90,254,.22),transparent 70%),#02040a}
+.madre #brainBig{position:absolute;inset:0;height:100%;cursor:grab}
+.mTop{position:absolute;top:18px;left:22px;right:22px;display:flex;justify-content:space-between;pointer-events:none}.mk2{font:600 11px var(--mono);letter-spacing:.2em;color:rgba(191,227,255,.7)}
+.mCentro{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);text-align:center;pointer-events:none;animation:flota 6s ease-in-out infinite}
+@keyframes flota{50%{transform:translate(-50%,calc(-50% - 14px))}}
+.mLbl{font:600 12px var(--mono);letter-spacing:.32em;color:rgba(191,227,255,.75);margin-bottom:6px}
+.mVal{font:700 clamp(54px,9vw,128px)/1 var(--mono);letter-spacing:-.03em;background:linear-gradient(180deg,#ffffff 10%,#9fd6ff 55%,#3d7bff);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 0 28px rgba(90,176,255,.65)) drop-shadow(0 0 60px rgba(34,211,238,.35))}
+.mVal.sube{animation:flash .9s}@keyframes flash{30%{filter:drop-shadow(0 0 40px #22d3ee) drop-shadow(0 0 90px #22d3ee)}}
+.mSub{margin-top:10px;font:500 14px var(--mono);color:rgba(191,227,255,.8)}
+.mBase{position:absolute;left:22px;right:22px;bottom:20px}
+.mProg{height:14px;border-radius:99px;background:rgba(255,255,255,.07);position:relative;overflow:hidden;border:1px solid rgba(90,176,255,.2)}.mProg i{position:absolute;inset:0 auto 0 0;border-radius:99px;background:linear-gradient(90deg,#3d5afe,#22d3ee,#ffc861);box-shadow:0 0 20px rgba(34,211,238,.6);transition:width .8s}
+.mProg span{position:absolute;right:10px;top:-1px;font:600 10.5px var(--mono);color:#e7eefb}
+.mStats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:12px}.mStats div{background:rgba(3,8,20,.55);backdrop-filter:blur(10px);border:1px solid rgba(90,176,255,.18);border-radius:12px;padding:10px 12px}.mStats span{display:block;font-size:11px;color:var(--mut)}.mStats b{font:600 17px var(--mono)}
+.mBalas{justify-content:center;margin-top:12px}
+@media(max-width:900px){.mStats{grid-template-columns:repeat(2,1fr)}.madre{height:auto;min-height:760px}}
 /* 3D */
 .hero3d{display:grid;grid-template-columns:1.2fr 1fr;gap:12px;align-items:stretch}
 #brainBig{height:460px;cursor:grab}.three{height:420px;cursor:grab;border-radius:12px;overflow:hidden}
@@ -69,7 +85,7 @@ input[type=range]{width:160px;accent-color:#5ab0ff}
 <body><div class="wrap">
 <header>
   <div class="logo"><div id="brainMini"></div>NORTHPOINT <span>LAB</span></div>
-  <nav class="tabs" id="tabs"><button data-v="mesa" class="on">Mesa</button><button data-v="journal">Journal</button><button data-v="analisis">Análisis</button><button data-v="tres">3D</button></nav>
+  <nav class="tabs" id="tabs"><button data-v="mesa" class="on">Mesa</button><button data-v="journal">Journal</button><button data-v="analisis">Análisis</button><button data-v="tres">Portafolio madre</button></nav>
   <div class="sp"></div>
   <span class="pill"><i class="dot" id="dot"></i><span id="conn">conectando…</span></span>
   <span class="pill" id="acct">—</span>
@@ -115,17 +131,17 @@ input[type=range]{width:160px;accent-color:#5ab0ff}
   </div>
 </section>
 
-<!-- ======================= 3D ======================= -->
+<!-- ======================= PORTAFOLIO MADRE ======================= -->
 <section class="view" id="v-tres">
-  <div class="hero3d">
-    <div class="card" style="padding:0;overflow:hidden"><div id="brainBig"></div></div>
-    <div class="card heroTxt" style="padding:26px"><small class="m" style="font:600 11px var(--mono);letter-spacing:.14em">CEREBRO DE LA MESA</small><h1>Cada sinapsis es <span>flujo del mercado</span></h1>
-      <p>Las neuronas disparan con cada movimiento del delta de BTC: azul = compras agresivas, rojo = ventas. Una ráfaga = un trade abierto o cerrado. Arrástralo para girarlo.</p>
-      <div class="hs" id="heroStats"></div></div>
-  </div>
-  <div class="g c11" style="margin-top:12px">
-    <div class="card"><div class="h"><b>Flips en el espacio</b><small>X = momento · Y = resultado % · Z = duración · tamaño = lote</small></div><div class="three" id="fl3"></div></div>
-    <div class="card"><div class="h"><b>Reglas en 3D</b><small>altura = win rate · plano dorado = 50%</small></div><div class="three" id="bt3"></div></div>
+  <div class="madre">
+    <div id="brainBig"></div>
+    <div class="mTop"><span class="mk2">PORTAFOLIO MADRE</span><span class="mk2" id="mEstado">—</span></div>
+    <div class="mCentro"><div class="mLbl">Balance</div><div class="mVal" id="mVal">$0.00</div><div class="mSub" id="mSub">—</div></div>
+    <div class="mBase">
+      <div class="mProg"><i id="mBar"></i><span id="mMeta"></span></div>
+      <div class="mStats" id="mStats"></div>
+      <div class="balas mBalas" id="mBalas"></div>
+    </div>
   </div>
 </section>
 </div>
