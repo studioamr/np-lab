@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NORTHPOINT LAB</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#03060c;--s1:rgba(255,255,255,.035);--s2:rgba(255,255,255,.06);--ln:rgba(148,180,255,.12);--tx:#e7eefb;--mut:#7f8ea8;--mut2:#56627a;--ac:#5ab0ff;--ac2:#3d5afe;--up:#22d3ee;--dn:#ff5d7a;--gold:#ffc861;--mono:"JetBrains Mono",ui-monospace,monospace}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 Inter,system-ui,sans-serif}
+body{background:radial-gradient(1200px 600px at 85% -10%,rgba(61,90,254,.2),transparent 60%),radial-gradient(900px 500px at -10% 30%,rgba(34,211,238,.07),transparent 60%),var(--bg);min-height:100vh}
+.wrap{max-width:1480px;margin:0 auto;padding:14px 20px 40px}
+header{display:flex;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:8px;font-weight:700;letter-spacing:.16em;font-size:13px}.logo span{color:var(--ac)}#brainMini{width:46px;height:46px;margin:-6px -4px -6px -8px}
+.pill{font:500 11.5px var(--mono);color:var(--mut);border:1px solid var(--ln);border-radius:99px;padding:5px 11px;background:var(--s1);display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--mut2)}.dot.on{background:var(--up);box-shadow:0 0 10px var(--up);animation:p 2s infinite}.dot.bad{background:var(--dn)}@keyframes p{50%{opacity:.4}}.sp{flex:1}
+nav.tabs{display:flex;gap:4px;padding:4px;border:1px solid var(--ln);border-radius:12px;background:var(--s1)}nav.tabs button{background:none;border:0;color:var(--mut);border-radius:8px;padding:7px 14px;font:600 12.5px Inter;cursor:pointer;letter-spacing:.02em}nav.tabs button.on{background:linear-gradient(135deg,rgba(61,90,254,.35),rgba(90,176,255,.22));color:#fff;box-shadow:inset 0 0 0 1px rgba(90,176,255,.45)}
+.view{display:none}.view.on{display:block}
+.g{display:grid;gap:12px}.k6{grid-template-columns:repeat(6,1fr)}.c2{grid-template-columns:1.6fr 1fr}.c3{grid-template-columns:repeat(3,1fr)}.c11{grid-template-columns:1fr 1fr}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.018));border:1px solid var(--ln);border-radius:16px;padding:14px 16px;backdrop-filter:blur(14px);min-width:0;position:relative}
+.h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}.h b{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);font-weight:600}.h small{color:var(--mut2);font:11px var(--mono)}
+.kpi span{display:block;color:var(--mut);font-size:11.5px}.kpi strong{display:block;font:600 21px var(--mono);margin-top:3px}.kpi em{font:11px var(--mono);color:var(--mut2);font-style:normal}
+.u{color:var(--up)}.d{color:var(--dn)}.gold{color:var(--gold)}.m{color:var(--mut)}
+canvas{width:100%;display:block}
+/* MESA */
+.desk{display:grid;grid-template-columns:1.15fr 1fr;gap:12px}
+.posHero{padding:20px 22px;min-height:440px;overflow:hidden}
+.posHero .flat{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding-top:30px}
+.side{font:700 12px var(--mono);letter-spacing:.14em;padding:5px 12px;border-radius:99px;border:1px solid}.side.b{color:var(--up);border-color:rgba(34,211,238,.5);background:rgba(34,211,238,.1)}.side.s{color:var(--dn);border-color:rgba(255,93,122,.5);background:rgba(255,93,122,.1)}
+.pnl{font:700 64px/1 var(--mono);letter-spacing:-.02em;margin:14px 0 4px}.pnlp{font:500 15px var(--mono);color:var(--mut)}
+.lv{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}.lv div{background:var(--s1);border:1px solid var(--ln);border-radius:12px;padding:10px 12px}.lv span{display:block;font-size:11px;color:var(--mut)}.lv b{font:600 16px var(--mono)}
+.track{position:relative;height:70px;margin:26px 0 6px}.track .rail{position:absolute;left:0;right:0;top:32px;height:6px;border-radius:99px;background:linear-gradient(90deg,rgba(255,93,122,.55),rgba(255,255,255,.08) 50%,rgba(34,211,238,.55))}
+.track .mk{position:absolute;top:0;transform:translateX(-50%);text-align:center;font:500 10.5px var(--mono);color:var(--mut)}.track .mk i{display:block;width:2px;height:20px;margin:4px auto 0;background:currentColor}
+.track .now{position:absolute;top:22px;width:26px;height:26px;margin-left:-13px;border-radius:50%;background:radial-gradient(circle,#fff 0 25%,rgba(90,176,255,.9) 30%,rgba(90,176,255,0) 70%);box-shadow:0 0 22px rgba(90,176,255,.9);transition:left .5s}
+.rowx{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid rgba(148,180,255,.06);font-size:13px}.rowx span{color:var(--mut)}.rowx b{font:500 13px var(--mono)}
+.chk{display:flex;align-items:center;gap:8px;font-size:12.5px;padding:3px 0}.chk svg{width:15px;height:15px;flex:0 0 auto}
+.big{font:700 30px var(--mono)}.bar{height:8px;border-radius:99px;background:var(--s2);position:relative;overflow:hidden;margin:8px 0}.bar>i{position:absolute;top:0;bottom:0;border-radius:99px}
+.ladder{display:grid;grid-template-columns:repeat(11,1fr);gap:6px}.st{border:1px solid var(--ln);border-radius:10px;padding:8px 4px;text-align:center;background:var(--s1)}.st i{display:block;font:500 10px var(--mono);color:var(--mut2);font-style:normal}.st b{font:600 12px var(--mono)}.st.ok{border-color:rgba(34,211,238,.5);background:rgba(34,211,238,.1)}.st.now{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac),0 0 18px rgba(90,176,255,.3)}
+/* JOURNAL */
+.jr{display:grid;grid-template-columns:110px 1fr;gap:0}
+.jr .tl{border-right:1px solid var(--ln);position:relative}.jr .tl b{display:block;font:600 13px var(--mono)}.jr .tl small{color:var(--mut2);font:11px var(--mono)}
+.ticket{margin:0 0 14px 18px;position:relative}.ticket:before{content:"";position:absolute;left:-25px;top:18px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--ac)}
+.ticket.w:before{border-color:var(--up);box-shadow:0 0 10px var(--up)}.ticket.l:before{border-color:var(--dn);box-shadow:0 0 10px var(--dn)}
+.th{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}.th .id{font:500 11px var(--mono);color:var(--mut2)}.th .res{margin-left:auto;font:700 18px var(--mono)}
+.lvl{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:10px}.lvl div{background:var(--s1);border:1px solid var(--ln);border-radius:10px;padding:7px 10px}.lvl span{display:block;font-size:10.5px;color:var(--mut)}.lvl b{font:600 13px var(--mono)}
+.tes{font-size:13.5px;line-height:1.6;color:#cdd8ea}.tes b{color:var(--mut);font-size:11px;letter-spacing:.08em;text-transform:uppercase;display:block;margin:8px 0 2px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.chips span{font:500 11px var(--mono);color:var(--mut);border:1px solid var(--ln);border-radius:99px;padding:3px 9px;background:var(--s1)}
+.lec{margin-top:10px;padding:9px 12px;border-left:3px solid var(--gold);background:rgba(255,200,97,.06);border-radius:0 10px 10px 0;font-size:13px;color:#ead9b4}
+table{width:100%;border-collapse:collapse;font-size:12.5px}th{color:var(--mut);font-weight:500;text-align:left;padding:6px 8px;border-bottom:1px solid var(--ln);font-size:11px;letter-spacing:.04em;text-transform:uppercase}td{padding:7px 8px;border-bottom:1px solid rgba(148,180,255,.06);font-family:var(--mono);font-size:12px;white-space:nowrap}
+.tag{font:600 10.5px var(--mono);padding:2px 8px;border-radius:99px;border:1px solid}.tag.doble,.tag.ganancia{color:var(--up);border-color:rgba(34,211,238,.4);background:rgba(34,211,238,.08)}.tag.pérdida{color:var(--dn);border-color:rgba(255,93,122,.4);background:rgba(255,93,122,.08)}.tag.empate,.tag.abierto{color:var(--mut);border-color:var(--ln)}
+.scroll{max-height:360px;overflow:auto}.note{color:var(--mut2);font-size:11.5px;margin-top:8px}
+.seg{display:flex;gap:6px}.seg button{background:var(--s1);border:1px solid var(--ln);color:var(--mut);border-radius:8px;padding:4px 10px;font:500 11.5px Inter;cursor:pointer}.seg button.on{color:#fff;border-color:rgba(90,176,255,.6);background:rgba(90,176,255,.15)}
+input[type=range]{width:160px;accent-color:#5ab0ff}
+/* 3D */
+.hero3d{display:grid;grid-template-columns:1.2fr 1fr;gap:12px;align-items:stretch}
+#brainBig{height:460px;cursor:grab}.three{height:420px;cursor:grab;border-radius:12px;overflow:hidden}
+.heroTxt h1{font:700 40px/1.05 Inter;letter-spacing:-.02em;margin:6px 0 10px}.heroTxt h1 span{background:linear-gradient(90deg,#5ab0ff,#22d3ee);-webkit-background-clip:text;color:transparent}
+.heroTxt p{color:var(--mut);margin:0 0 18px;max-width:440px}.hs{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.hs div{border:1px solid var(--ln);border-radius:12px;padding:12px;background:var(--s1)}.hs span{display:block;color:var(--mut);font-size:11.5px}.hs b{font:700 24px var(--mono)}
+.tip{position:fixed;pointer-events:none;background:rgba(6,12,24,.95);border:1px solid rgba(90,176,255,.4);border-radius:10px;padding:8px 10px;font:12px var(--mono);color:var(--tx);z-index:9;display:none;max-width:280px}
+@media(max-width:1100px){.k6{grid-template-columns:repeat(3,1fr)}.c2,.c3,.c11,.desk,.hero3d{grid-template-columns:1fr}.ladder{grid-template-columns:repeat(6,1fr)}.lv,.lvl{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.wrap{padding:12px 16px}.k6{grid-template-columns:repeat(2,1fr)}.ladder{grid-template-columns:repeat(4,1fr)}.pnl{font-size:44px}.jr{grid-template-columns:1fr}.jr .tl{display:none}}
+</style>
+</head>
+<body><div class="wrap">
+<header>
+  <div class="logo"><div id="brainMini"></div>NORTHPOINT <span>LAB</span></div>
+  <nav class="tabs" id="tabs"><button data-v="mesa" class="on">Mesa</button><button data-v="journal">Journal</button><button data-v="analisis">Análisis</button><button data-v="tres">3D</button></nav>
+  <div class="sp"></div>
+  <span class="pill"><i class="dot" id="dot"></i><span id="conn">conectando…</span></span>
+  <span class="pill" id="acct">—</span>
+  <span class="pill" id="clock">—</span>
+</header>
+
+<!-- ======================= MESA ======================= -->
+<section class="view on" id="v-mesa">
+  <div class="g k6" id="kpis"></div>
+  <div class="desk" style="margin-top:12px">
+    <div class="card posHero" id="pos"></div>
+    <div class="g" style="grid-template-rows:auto 1fr">
+      <div class="card"><div class="h"><b>BTC · 1 minuto</b><small>entrada · objetivo · stop · EMA14 · VWAP</small></div><canvas id="pxC" height="250"></canvas></div>
+      <div class="card"><div class="h"><b>Señal en vivo</b><small id="sigT"></small></div><div id="sig"></div></div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:12px"><div class="h"><b>Escalera de 11 flips</b><small id="ladderInfo"></small></div><div class="ladder" id="ladder"></div></div>
+</section>
+
+<!-- ======================= JOURNAL ======================= -->
+<section class="view" id="v-journal">
+  <div class="card"><div class="h"><b>Journal de la mesa</b><small id="jrN"></small></div><div id="jr"></div></div>
+</section>
+
+<!-- ======================= ANÁLISIS ======================= -->
+<section class="view" id="v-analisis">
+  <div class="g c2">
+    <div class="card"><div class="h"><b>Curva de equidad</b><div class="seg" id="eqTabs"><button data-r="cta" class="on">Cuenta actual</button><button data-r="todo">Todo el día</button></div></div><canvas id="eqC" height="260"></canvas><div class="note" id="eqNote"></div></div>
+    <div class="card"><div class="h"><b>Métricas</b><small>ronda · histórico</small></div><div id="met"></div></div>
+  </div>
+  <div class="g c11" style="margin-top:12px">
+    <div class="card"><div class="h"><b>Monte Carlo · 11 flips</b><span class="m" style="font:12px var(--mono)">win rate <b id="mcP">50%</b> <input type="range" id="mcR" min="35" max="65" value="50"></span></div><canvas id="mcC" height="250"></canvas><div class="note" id="mcN"></div></div>
+    <div class="card"><div class="h"><b>Reloj de flips</b><small>hora del día · tamaño = lote · color = resultado</small></div><canvas id="clC" height="280"></canvas></div>
+  </div>
+  <div class="g c11" style="margin-top:12px">
+    <div class="card"><div class="h"><b>Mapa de calor del delta</b><small>últimos 180 minutos de BTC · cada celda = 1 minuto</small></div><canvas id="hmC" height="200"></canvas></div>
+    <div class="card"><div class="h"><b>Resultado por flip</b><small>% sobre el saldo de entrada</small></div><canvas id="flC" height="200"></canvas></div>
+  </div>
+  <div class="g c11" style="margin-top:12px">
+    <div class="card"><div class="h"><b>Flips</b><small id="flN"></small></div><div class="scroll"><table><thead><tr><th>Hora</th><th>Cuenta</th><th>Lado</th><th>Lote</th><th>Saldo</th><th>Resultado</th><th>%</th><th>Dur.</th><th></th></tr></thead><tbody id="flT"></tbody></table></div></div>
+    <div class="card"><div class="h"><b>Backtest de reglas</b><small id="btT">cargando…</small></div><div class="scroll"><table><thead><tr><th>Regla</th><th>Dist.</th><th>Trades</th><th>Win rate</th><th>Curva</th></tr></thead><tbody id="btB"></tbody></table></div><div class="note">1:1 a k × ATR de 1 minuto, spread de la demo incluido. Menos de 50% en 1:1 = pierde a largo plazo.</div></div>
+  </div>
+</section>
+
+<!-- ======================= 3D ======================= -->
+<section class="view" id="v-tres">
+  <div class="hero3d">
+    <div class="card" style="padding:0;overflow:hidden"><div id="brainBig"></div></div>
+    <div class="card heroTxt" style="padding:26px"><small class="m" style="font:600 11px var(--mono);letter-spacing:.14em">CEREBRO DE LA MESA</small><h1>Cada sinapsis es <span>flujo del mercado</span></h1>
+      <p>Las neuronas disparan con cada movimiento del delta de BTC: azul = compras agresivas, rojo = ventas. Una ráfaga = un trade abierto o cerrado. Arrástralo para girarlo.</p>
+      <div class="hs" id="heroStats"></div></div>
+  </div>
+  <div class="g c11" style="margin-top:12px">
+    <div class="card"><div class="h"><b>Flips en el espacio</b><small>X = momento · Y = resultado % · Z = duración · tamaño = lote</small></div><div class="three" id="fl3"></div></div>
+    <div class="card"><div class="h"><b>Reglas en 3D</b><small>altura = win rate · plano dorado = 50%</small></div><div class="three" id="bt3"></div></div>
+  </div>
+</section>
+</div>
+<div class="tip" id="tip"></div>
+<script src="vendor/three.min.js"></script>
+<script src="cerebro.js"></script>
+<script src="lab.js"></script>
+</body></html>
