@@ -74,6 +74,18 @@ function escalera() {
   $('ladder').innerHTML = h; $('ladderInfo').textContent = `desde ${fm(b0)} · ${m.racha} dobles seguidos`;
 }
 
+function portafolio() {
+  const E = S.port, el = $('port'); if (!E) { el.style.display = 'none'; return; } el.style.display = '';
+  const A = E.actual, val = E.caja + (A ? A.saldo : 0), pct = Math.min(1, val / E.meta), tot = Math.floor(E.inicial / E.bala), H = E.historial || [];
+  const q = H.filter(b => b.resultado === 'quemada').length, c = H.filter(b => b.resultado === 'cobrada').length;
+  let balas = ''; for (let i = 1; i <= Math.max(tot, E.n); i++) { const h = H.find(b => b.n === i), cls = h ? (h.resultado === 'cobrada' ? 'c' : 'q') : A && A.n === i ? 'a' : ''; balas += `<i class="${cls}" title="Bala ${i}${h ? ' · ' + h.resultado + ' · $' + h.saldo : ''}">${i}</i>`; }
+  el.innerHTML = `<div class="h"><b>Portafolio madre</b><small>${E.estado === 'activo' ? 'activo' : E.estado} · balas de ${fm(E.bala, 0)} · cobro en flip ${E.flipCobro} (×${Math.pow(2, E.flipCobro)})</small></div>
+   <div class="pt"><div><span>Valor del portafolio</span><div class="v ${val >= E.inicial ? 'u' : 'd'}">${fm(val)}</div></div>
+   <div><span>En caja</span><b>${fm(E.caja)}</b></div><div><span>Bala en juego</span><b>${A ? '#' + A.n + ' · ' + fm(A.saldo) : '—'}</b></div><div><span>Flips de la bala</span><b>${A ? A.dobles + ' / ' + E.flipCobro : '—'}</b></div><div><span>Balas</span><b><span class="d" style="display:inline">${q} quemadas</span> · <span class="gold" style="display:inline">${c} cobradas</span></b></div></div>
+   <div class="prog"><i style="width:${(pct * 100).toFixed(1)}%"></i></div><div class="note" style="margin:0">${fm(val, 0)} de ${fm(E.meta, 0)} · ${(pct * 100).toFixed(1)}% de la meta · una bala cobrada en el flip ${E.flipCobro} vale ${fm(E.bala * Math.pow(2, E.flipCobro), 0)}</div>
+   <div class="balas">${balas}</div>`;
+}
+
 /* ---------- JOURNAL ---------- */
 async function journal() {
   try { JR = await (await fetch(api('/api/journal'))).json(); } catch (e) { return; }
@@ -180,7 +192,7 @@ function heroStats() { const h = S.m.hist, F = S.flips, mult = F.length ? Math.m
 function pintar() {
   if (!S) return; const mt = S.mt || {};
   if (!WEB) { $('dot').className = 'dot ' + (mt.alive ? 'on' : 'bad'); $('conn').textContent = mt.alive ? 'en vivo · MT5 por DEPTH' : (mt.err || 'MT5 sin conexión'); } $('acct').textContent = mt.login ? `Exness ${mt.kind === 'real' ? 'REAL' : 'demo'} #${mt.login}` : '—';
-  if (vista === 'mesa') { kpis(); posicion(); senal(); precio(); escalera(); }
+  if (vista === 'mesa') { portafolio(); kpis(); posicion(); senal(); precio(); escalera(); }
   if (vista === 'analisis') { metricas(); flipsTabla(); calor(); }
   if (vista === 'tres') heroStats();
   // el cerebro reacciona al flujo
